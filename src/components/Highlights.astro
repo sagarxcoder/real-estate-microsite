@@ -1,0 +1,109 @@
+---
+// ─────────────────────────────────────────────────────────────────────────────
+// Highlights.astro v2
+// Dark section · Gold icon cards · Staggered reveal · Italiana headings
+// ─────────────────────────────────────────────────────────────────────────────
+import { highlights, project } from '../data/project.js';
+
+const icons: Record<string, string> = {
+  building: `<path stroke-linecap="round" stroke-linejoin="round" d="M2.25 21h19.5m-18-18v18m10.5-18v18m6-13.5V21M6.75 6.75h.75m-.75 3h.75m-.75 3h.75m3-6h.75m-.75 3h.75m-.75 3h.75M6.75 21v-3.375c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125V21M3 3h12m-.75 4.5H21m-3.75 3.75h.008v.008h-.008v-.008Zm0 3h.008v.008h-.008v-.008Zm0 3h.008v.008h-.008v-.008Z" />`,
+  location: `<path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z" /><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1 1 15 0Z" />`,
+  key:      `<path stroke-linecap="round" stroke-linejoin="round" d="M15.75 5.25a3 3 0 0 1 3 3m3 0a6 6 0 0 1-7.029 5.912c-.563-.097-1.159.026-1.563.43L10.5 17.25H8.25v2.25H6v2.25H2.25v-2.818c0-.597.237-1.17.659-1.591l6.499-6.499c.404-.404.527-1 .43-1.563A6 6 0 0 1 21.75 8.25Z" />`,
+  star:     `<path stroke-linecap="round" stroke-linejoin="round" d="M11.48 3.499a.562.562 0 0 1 1.04 0l2.125 5.111a.563.563 0 0 0 .475.345l5.518.442c.499.04.701.663.321.988l-4.204 3.602a.563.563 0 0 0-.182.557l1.285 5.385a.562.562 0 0 1-.84.61l-4.725-2.885a.562.562 0 0 0-.586 0L6.982 20.54a.562.562 0 0 1-.84-.61l1.285-5.386a.562.562 0 0 0-.182-.557l-4.204-3.602a.562.562 0 0 1 .321-.988l5.518-.442a.563.563 0 0 0 .475-.345L11.48 3.5Z" />`,
+  shield:   `<path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75 11.25 15 15 9.75m-3-7.036A11.959 11.959 0 0 1 3.598 6 11.99 11.99 0 0 0 3 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285Z" />`,
+  award:    `<path stroke-linecap="round" stroke-linejoin="round" d="M16.5 18.75h-9m9 0a3 3 0 0 1 3 3h-15a3 3 0 0 1 3-3m9 0v-3.375c0-.621-.503-1.125-1.125-1.125h-.871M7.5 18.75v-3.375c0-.621.504-1.125 1.125-1.125h.872m5.007 0H9.497m5.007 0a7.454 7.454 0 0 1-.982-3.172M9.497 14.25a7.454 7.454 0 0 0 .981-3.172M5.25 4.236c-.982.143-1.954.317-2.916.52A6.003 6.003 0 0 0 7.73 9.728M5.25 4.236V4.5c0 2.108.966 3.99 2.48 5.228M5.25 4.236V2.721C7.456 2.41 9.71 2.25 12 2.25c2.291 0 4.545.16 6.75.47v1.516M7.73 9.728a6.726 6.726 0 0 0 2.748 1.35m8.272-6.842V4.5c0 2.108-.966 3.99-2.48 5.228m2.48-5.492a46.32 46.32 0 0 1 2.916.52 6.003 6.003 0 0 1-5.395 4.972m0 0a6.726 6.726 0 0 1-2.749 1.35m0 0a6.772 6.772 0 0 1-3.044 0" />`,
+};
+---
+
+<section
+  id="highlights"
+  class="section-py bg-dark-section"
+  aria-labelledby="highlights-heading"
+>
+  <div class="container-xl">
+
+    <!-- ── Section Header ──────────────────────────────────────────────── -->
+    <div class="text-center max-w-2xl mx-auto mb-16 reveal">
+      <span class="section-tag" style="color:#C49A2A;">Why Worldhome SOBO</span>
+      <div class="gold-divider gold-divider-center"></div>
+
+      <!-- Italiana for the big dark heading -->
+      <h2 id="highlights-heading" class="section-heading-light mb-3">
+        Built for Those Who
+      </h2>
+      <!-- Cormorant italic as the cursive accent line -->
+      <p class="font-heading italic text-gold font-light" style="font-size:clamp(1.8rem,4vw,3rem); line-height:1.1;">
+        Demand More
+      </p>
+      <p class="font-body text-white/40 mt-4 leading-relaxed" style="font-size:0.95rem;">
+        Six compelling reasons why Worldhome SOBO stands apart from every other
+        address in South Mumbai.
+      </p>
+    </div>
+
+    <!-- ── Highlights Grid – 3 cols desktop, 2 mobile ─────────────────── -->
+    <div
+      class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3"
+      style="border: 1px solid rgba(255,255,255,0.06);"
+      role="list"
+    >
+      {highlights.map((item, index) => (
+        <article
+          class={`reveal reveal-delay-${(index % 3) + 1}
+                  relative p-8 lg:p-10 group
+                  border border-white/5
+                  transition-colors duration-400
+                  hover:bg-white/[0.03]`}
+          role="listitem"
+        >
+          <!-- Ordinal number (decorative, bottom-right of card) -->
+          <div class="absolute bottom-6 right-6 font-display text-white/[0.04] select-none pointer-events-none"
+               style="font-size:5rem; line-height:1;" aria-hidden="true">
+            {String(index + 1).padStart(2,'0')}
+          </div>
+
+          <!-- Icon -->
+          <div
+            class="w-12 h-12 rounded-full border border-gold/25 flex items-center justify-center mb-6
+                   group-hover:border-gold/60 group-hover:bg-gold/10 transition-all duration-400"
+            aria-hidden="true"
+          >
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 text-gold" fill="none"
+                 viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"
+                 set:html={icons[item.icon] ?? icons.star} />
+          </div>
+
+          <!-- Title -->
+          <h3 class="font-heading text-white font-medium mb-2.5 group-hover:text-gold transition-colors duration-300"
+              style="font-size:1.2rem; line-height:1.3;">
+            {item.title}
+          </h3>
+
+          <!-- Description -->
+          <p class="font-body text-white/45 leading-relaxed" style="font-size:0.88rem;">
+            {item.description}
+          </p>
+
+          <!-- Animated gold underline on hover -->
+          <div class="w-0 h-px bg-gold mt-5 group-hover:w-10 transition-[width] duration-500"
+               aria-hidden="true"></div>
+        </article>
+      ))}
+    </div>
+
+    <!-- ── Bottom CTA ──────────────────────────────────────────────────── -->
+    <div class="reveal mt-16 flex flex-col sm:flex-row items-center justify-center gap-4 sm:gap-8">
+      <p class="font-body text-white/30" style="font-size:0.82rem; letter-spacing:0.05em;">
+        Register your interest and receive the complete project brochure
+      </p>
+      <button
+        onclick="document.getElementById('enquire-popup').classList.remove('hidden'); document.body.classList.add('modal-open');"
+        class="btn-gold shrink-0"
+        aria-haspopup="dialog"
+      >
+        Download Brochure
+      </button>
+    </div>
+
+  </div>
+</section>

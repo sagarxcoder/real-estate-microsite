@@ -1,0 +1,25 @@
+# ── Build output ──────────────────────────────────────────────────────────────
+dist/
+.output/
+
+# ── Astro ─────────────────────────────────────────────────────────────────────
+.astro/
+
+# ── Node ──────────────────────────────────────────────────────────────────────
+node_modules/
+npm-debug.log*
+
+# ── Environment & Secrets  ────────────────────────────────────────────────────
+# NEVER commit these — they contain API tokens and credentials
+.env
+.env.*
+!.env.example
+
+# ── MCP config (contains API tokens) ─────────────────────────────────────────
+.mcp.json
+
+# ── OS & Editor ───────────────────────────────────────────────────────────────
+.DS_Store
+Thumbs.db
+*.suo
+.vscode/settings.json

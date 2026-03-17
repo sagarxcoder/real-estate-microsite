@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+
+# Sitemap location
+# TODO: Replace with your actual production domain
+Sitemap: https://worldhomesobo.com/sitemap.xml

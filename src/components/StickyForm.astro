@@ -1,0 +1,239 @@
+---
+// ─────────────────────────────────────────────────────────────────────────────
+// StickyForm.astro – Sticky Bottom Lead Capture Form
+// Fixed to the bottom of the viewport on desktop.
+// Fields: First Name, Last Name, Email, Phone (country code + validation).
+// Alpine.js handles validation and submission state.
+// TODO: Wire up form action to Salesforce Web-to-Lead endpoint.
+// ─────────────────────────────────────────────────────────────────────────────
+import { countryCodes } from '../data/project.js';
+---
+
+<!-- ── Sticky Bottom Form Bar ──────────────────────────────────────────────
+     Hidden on mobile (users use the popup instead).
+     Visible from lg breakpoint upward.
+     z-40 so it sits below the header (z-50) and popup (z-50).
+  ─────────────────────────────────────────────────────────────────────────── -->
+<div
+  id="sticky-form"
+  class="hidden lg:block fixed bottom-0 left-0 right-0 z-40 no-print"
+  aria-label="Quick enquiry form"
+  role="complementary"
+>
+  <!-- Gold top border accent -->
+  <div class="h-0.5 bg-gradient-to-r from-transparent via-gold to-transparent" aria-hidden="true"></div>
+
+  <div
+    class="bg-charcoal-900/95 backdrop-blur-md"
+    style="border-top: 1px solid rgba(196,154,42,0.2);"
+  >
+    <div class="container-xl py-3">
+
+      <!-- Alpine.js component scope -->
+      <form
+        x-data="{
+          fields: {
+            firstName: '',
+            lastName: '',
+            email: '',
+            phone: '',
+            countryCode: '+91'
+          },
+          errors: {},
+          submitted: false,
+          submitting: false,
+
+          /* Country phone validation rules (mirrors project.js countryCodes) */
+          phoneRules: {
+            '+91':  { regex: /^[6-9][0-9]{9}$/,   maxLength: 10, hint: '10-digit mobile' },
+            '+1':   { regex: /^[2-9][0-9]{9}$/,   maxLength: 10, hint: '10-digit number' },
+            '+971': { regex: /^[0-9]{9}$/,         maxLength: 9,  hint: '9-digit number' },
+            '+44':  { regex: /^[0-9]{10,11}$/,     maxLength: 11, hint: '10–11 digits'   },
+            '+65':  { regex: /^[89][0-9]{7}$/,     maxLength: 8,  hint: '8-digit mobile' },
+            '+61':  { regex: /^[0-9]{9,10}$/,      maxLength: 10, hint: '9–10 digits'    },
+            '+974': { regex: /^[0-9]{8}$/,         maxLength: 8,  hint: '8-digit number' },
+            '+968': { regex: /^[0-9]{8}$/,         maxLength: 8,  hint: '8-digit number' },
+            '+966': { regex: /^[0-9]{9}$/,         maxLength: 9,  hint: '9-digit number' },
+            '+973': { regex: /^[0-9]{8}$/,         maxLength: 8,  hint: '8-digit number' },
+            '+49':  { regex: /^[0-9]{10,12}$/,     maxLength: 12, hint: '10–12 digits'   },
+            '+852': { regex: /^[0-9]{8}$/,         maxLength: 8,  hint: '8-digit number' },
+          },
+
+          validate() {
+            this.errors = {};
+            if (!this.fields.firstName.trim())
+              this.errors.firstName = 'Required';
+            if (!this.fields.lastName.trim())
+              this.errors.lastName = 'Required';
+            if (!this.fields.email.match(/^[^\s@]+@[^\s@]+\.[^\s@]+$/))
+              this.errors.email = 'Valid email required';
+            const rule = this.phoneRules[this.fields.countryCode] || { regex: /^[0-9]{7,15}$/, hint: '7–15 digits' };
+            if (!rule.regex.test(this.fields.phone.replace(/\s/g, '')))
+              this.errors.phone = 'Enter valid ' + rule.hint;
+            return Object.keys(this.errors).length === 0;
+          },
+
+          async submit() {
+            if (!this.validate()) return;
+            this.submitting = true;
+            /* TODO: Replace with actual Salesforce Web-to-Lead form action URL */
+            /* Example Salesforce endpoint:
+               fetch('https://webto.salesforce.com/servlet/servlet.WebToLead?encoding=UTF-8', {
+                 method: 'POST', body: new FormData(this.\$el)
+               }) */
+            await new Promise(r => setTimeout(r, 1200)); /* simulate network delay */
+            this.submitted = true;
+            this.submitting = false;
+          }
+        }"
+        @submit.prevent="submit()"
+        novalidate
+        aria-label="Quick enquiry – Worldhome SOBO"
+      >
+
+        <!-- Success State -->
+        <div x-show="submitted" x-cloak class="py-2 text-center">
+          <p class="font-body text-gold text-sm font-medium">
+            ✓ Thank you! Our sales team will contact you shortly.
+          </p>
+        </div>
+
+        <!-- Form Fields -->
+        <div x-show="!submitted" class="flex items-end gap-3 flex-wrap lg:flex-nowrap">
+
+          <!-- Form heading label -->
+          <div class="shrink-0 hidden xl:block">
+            <p class="font-body text-white text-xs font-semibold tracking-wider uppercase whitespace-nowrap">
+              Register Interest
+            </p>
+            <p class="font-body text-white/40 text-[10px] whitespace-nowrap">
+              {(new Date()).toLocaleDateString('en-IN', { day:'2-digit', month:'short', year:'numeric' })}
+            </p>
+          </div>
+
+          <!-- Vertical divider -->
+          <div class="hidden xl:block w-px h-10 bg-white/10 shrink-0" aria-hidden="true"></div>
+
+          <!-- First Name -->
+          <div class="flex-1 min-w-[110px]">
+            <label for="sf-first-name" class="form-label text-white/40">First Name *</label>
+            <input
+              id="sf-first-name"
+              type="text"
+              x-model="fields.firstName"
+              @blur="validate()"
+              :class="errors.firstName ? 'border-red-500' : ''"
+              class="form-input h-9 text-xs"
+              placeholder="Rahul"
+              autocomplete="given-name"
+              required
+            />
+            <p x-show="errors.firstName" x-text="errors.firstName" class="form-error" role="alert"></p>
+          </div>
+
+          <!-- Last Name -->
+          <div class="flex-1 min-w-[110px]">
+            <label for="sf-last-name" class="form-label text-white/40">Last Name *</label>
+            <input
+              id="sf-last-name"
+              type="text"
+              x-model="fields.lastName"
+              @blur="validate()"
+              :class="errors.lastName ? 'border-red-500' : ''"
+              class="form-input h-9 text-xs"
+              placeholder="Sharma"
+              autocomplete="family-name"
+              required
+            />
+            <p x-show="errors.lastName" x-text="errors.lastName" class="form-error" role="alert"></p>
+          </div>
+
+          <!-- Email -->
+          <div class="flex-1 min-w-[160px]">
+            <label for="sf-email" class="form-label text-white/40">Email *</label>
+            <input
+              id="sf-email"
+              type="email"
+              x-model="fields.email"
+              @blur="validate()"
+              :class="errors.email ? 'border-red-500' : ''"
+              class="form-input h-9 text-xs"
+              placeholder="rahul@example.com"
+              autocomplete="email"
+              required
+            />
+            <p x-show="errors.email" x-text="errors.email" class="form-error" role="alert"></p>
+          </div>
+
+          <!-- Phone with Country Code -->
+          <div class="flex-1 min-w-[200px]">
+            <label for="sf-phone" class="form-label text-white/40">Mobile *</label>
+            <div class="flex gap-1.5">
+              <!-- Country code dropdown -->
+              <!-- w-28 = 7rem gives enough room for flag + code e.g. "🇸🇦 +966" without trimming -->
+              <select
+                x-model="fields.countryCode"
+                @change="fields.phone = ''; validate()"
+                class="form-input h-9 text-xs shrink-0 appearance-none cursor-pointer"
+                style="width:7rem; padding-left:0.5rem; padding-right:1.5rem;
+                       background-image: url(\"data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 20 20'%3e%3cpath stroke='%236b7280' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.5' d='M6 8l4 4 4-4'/%3e%3c/svg%3e\");
+                       background-position: right 4px center; background-repeat: no-repeat; background-size: 14px;"
+                aria-label="Country dialling code"
+              >
+                {countryCodes.map((c) => (
+                  <option value={c.code} selected={c.code === '+91'}>
+                    {c.flag} {c.code}
+                  </option>
+                ))}
+              </select>
+              <!-- Phone number input -->
+              <input
+                id="sf-phone"
+                type="tel"
+                x-model="fields.phone"
+                @blur="validate()"
+                :class="errors.phone ? 'border-red-500' : ''"
+                :maxlength="phoneRules[fields.countryCode]?.maxLength || 15"
+                class="form-input h-9 text-xs flex-1"
+                placeholder="98765 43210"
+                autocomplete="tel-national"
+                required
+              />
+            </div>
+            <p x-show="errors.phone" x-text="errors.phone" class="form-error" role="alert"></p>
+          </div>
+
+          <!-- Submit Button -->
+          <div class="shrink-0">
+            <button
+              type="submit"
+              :disabled="submitting"
+              class="btn-gold h-9 text-xs px-6 whitespace-nowrap disabled:opacity-60 disabled:cursor-not-allowed"
+            >
+              <span x-show="!submitting">Enquire Now →</span>
+              <span x-show="submitting" x-cloak class="flex items-center gap-2">
+                <!-- Spinner -->
+                <svg class="animate-spin w-3 h-3" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" aria-hidden="true">
+                  <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                  <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 0 1 8-8V0C5.373 0 0 5.373 0 12h4z"></path>
+                </svg>
+                Sending…
+              </span>
+            </button>
+          </div>
+
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+
+<!-- ── Bottom padding on body so sticky form doesn't cover page content ──── -->
+<style>
+  /* Add bottom padding to main content on desktop so sticky form doesn't overlap */
+  @media (min-width: 1024px) {
+    #main-content {
+      padding-bottom: 72px;
+    }
+  }
+</style>

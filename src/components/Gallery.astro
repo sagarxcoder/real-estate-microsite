@@ -1,0 +1,157 @@
+---
+// ─────────────────────────────────────────────────────────────────────────────
+// Gallery.astro v3
+// • CSS columns masonry (most reliable cross-browser layout — no row-span bugs)
+// • Simple reveal (opacity+translateY) — no clip-path that can hide images
+// • GLightbox full-screen viewer on click
+// • All images use verified Unsplash IDs from project.js
+// • 1 col mobile · 2 col tablet · 3 col desktop
+// ─────────────────────────────────────────────────────────────────────────────
+import { gallery } from '../data/project.js';
+---
+
+<section
+  id="gallery"
+  class="section-py bg-dark-section"
+  aria-labelledby="gallery-heading"
+>
+  <div class="container-xl">
+
+    <!-- ── Section Header ──────────────────────────────────────────────── -->
+    <div class="text-center max-w-xl mx-auto mb-14 reveal">
+      <span class="section-tag" style="color:#C49A2A;">Gallery</span>
+      <div class="gold-divider gold-divider-center"></div>
+      <h2 id="gallery-heading" class="section-heading-light mb-2">
+        See It to
+      </h2>
+      <p class="font-heading italic text-gold font-light"
+         style="font-size:clamp(1.6rem,4vw,2.8rem); line-height:1.1;">
+        Believe It
+      </p>
+      <p class="font-body text-white/40 mt-4 leading-relaxed" style="font-size:0.9rem;">
+        A visual journey through Worldhome SOBO's spaces, amenities, and vistas.
+        <span class="text-gold font-medium">Tap any image</span> to view full screen.
+      </p>
+    </div>
+
+    <!-- ── CSS Columns Masonry Grid ───────────────────────────────────────
+         CSS columns is the most reliable masonry technique:
+         - No JS required
+         - Natural image stacking within each column
+         - No broken row-span / height-calculation bugs
+         - Works identically on all modern browsers
+         1 column on mobile · 2 on tablet · 3 on desktop
+    ─────────────────────────────────────────────────────────────────────── -->
+    <div
+      class="gallery-masonry"
+      role="list"
+      aria-label="Project gallery – click any image to view full screen"
+    >
+      {gallery.map((image, index) => (
+        <a
+          href={image.src}
+          class={`gallery-item reveal reveal-delay-${(index % 3) + 1}
+                  glightbox group block relative overflow-hidden rounded-sm
+                  focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2 focus-visible:ring-offset-charcoal-900`}
+          data-gallery="worldhome-sobo"
+          data-title={image.alt}
+          data-description="Worldhome SOBO · Worli, South Mumbai"
+          role="listitem"
+          aria-label={`Gallery image ${index + 1} of ${gallery.length}: ${image.alt}`}
+        >
+          <!-- Image — natural aspect ratio, no forced height that could clip it -->
+          <img
+            src={image.thumb}
+            alt={image.alt}
+            loading={index < 3 ? 'eager' : 'lazy'}
+            decoding="async"
+            class="w-full block object-cover
+                   transition-transform duration-700 ease-expo-out
+                   group-hover:scale-105"
+            style="display:block; width:100%;"
+          />
+
+          <!-- Hover overlay -->
+          <div
+            class="absolute inset-0
+                   bg-charcoal-900/0 group-hover:bg-charcoal-900/50
+                   flex items-center justify-center
+                   transition-all duration-400"
+            aria-hidden="true"
+          >
+            <!-- View icon -->
+            <div
+              class="w-12 h-12 rounded-full border border-white/60
+                     flex items-center justify-center
+                     opacity-0 group-hover:opacity-100
+                     scale-90 group-hover:scale-100
+                     transition-all duration-300
+                     backdrop-blur-sm bg-white/10"
+            >
+              <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 text-white" fill="none"
+                   viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round"
+                      d="M3.75 3.75v4.5m0-4.5h4.5m-4.5 0L9 9M3.75 20.25v-4.5m0 4.5h4.5m-4.5 0L9 15M20.25 3.75h-4.5m4.5 0v4.5m0-4.5L15 9m5.25 11.25h-4.5m4.5 0v-4.5m0 4.5L15 15" />
+              </svg>
+            </div>
+
+            <!-- Caption bar -->
+            <div class="absolute bottom-0 left-0 right-0 px-3 py-2
+                        bg-gradient-to-t from-charcoal-900/80 to-transparent
+                        opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+              <p class="font-body text-white/80 text-xs truncate">{image.alt}</p>
+              <p class="font-body text-gold/60 text-xs" style="font-size:0.6rem; letter-spacing:0.1em;">
+                {String(index + 1).padStart(2,'0')} / {String(gallery.length).padStart(2,'0')}
+              </p>
+            </div>
+          </div>
+        </a>
+      ))}
+    </div>
+
+    <!-- ── CTA ────────────────────────────────────────────────────────── -->
+    <div class="text-center mt-14 reveal">
+      <p class="font-body text-white/30 mb-5" style="font-size:0.82rem;">
+        Want to experience Worldhome SOBO in person?
+      </p>
+      <button
+        onclick="document.getElementById('enquire-popup').classList.remove('hidden'); document.body.classList.add('modal-open');"
+        class="btn-gold"
+        aria-haspopup="dialog"
+        aria-controls="enquire-popup"
+      >
+        Schedule a Site Visit
+      </button>
+    </div>
+
+  </div>
+</section>
+
+<!-- ── Gallery-specific styles ──────────────────────────────────────────────
+     Using <style> here keeps gallery layout rules colocated with the component.
+     is:global ensures the rules aren't scoped/hashed by Astro.
+  ─────────────────────────────────────────────────────────────────────────── -->
+<style is:global>
+  /* CSS columns masonry container */
+  .gallery-masonry {
+    columns: 1;
+    column-gap: 0.75rem;
+  }
+
+  /* Each item must break-inside: avoid so images don't split across columns */
+  .gallery-item {
+    break-inside: avoid;
+    margin-bottom: 0.75rem;
+    display: block;
+  }
+
+  /* 2 columns from sm (640px) */
+  @media (min-width: 640px) {
+    .gallery-masonry { columns: 2; }
+  }
+
+  /* 3 columns from lg (1024px) */
+  @media (min-width: 1024px) {
+    .gallery-masonry { columns: 3; }
+  }
+</style>

@@ -1,0 +1,47 @@
+---
+// ─────────────────────────────────────────────────────────────────────────────
+// index.astro – Home Page
+// Assembles all section components in order.
+// To reorder sections: simply move the component tag.
+// To add content: edit src/data/project.js
+// ─────────────────────────────────────────────────────────────────────────────
+import Layout from '../layouts/Layout.astro';
+import HeroSlider from '../components/HeroSlider.astro';
+import AboutProject from '../components/AboutProject.astro';
+import Highlights from '../components/Highlights.astro';
+import Amenities from '../components/Amenities.astro';
+import NearbyLocations from '../components/NearbyLocations.astro';
+import FloorPlans from '../components/FloorPlans.astro';
+import Gallery from '../components/Gallery.astro';
+import AboutDeveloper from '../components/AboutDeveloper.astro';
+import RERA from '../components/RERA.astro';
+---
+
+<Layout>
+  <!-- Full-screen hero slider with 3 slides -->
+  <HeroSlider />
+
+  <!-- About the project – split layout with key stats -->
+  <AboutProject />
+
+  <!-- Project highlights – dark section with 6 feature cards -->
+  <Highlights />
+
+  <!-- Amenities – filterable grid by category -->
+  <Amenities />
+
+  <!-- Nearby locations – connectivity, education, healthcare, lifestyle -->
+  <NearbyLocations />
+
+  <!-- Floor plans – tab-based 1/2/3/4 BHK configurations -->
+  <FloorPlans />
+
+  <!-- Gallery – 10-image masonry grid with GLightbox lightbox -->
+  <Gallery />
+
+  <!-- About developer – World Home track record and credentials -->
+  <AboutDeveloper />
+
+  <!-- RERA & compliance – required for Maharashtra real estate sites -->
+  <RERA />
+</Layout>

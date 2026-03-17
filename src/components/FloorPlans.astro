@@ -1,0 +1,231 @@
+---
+// ─────────────────────────────────────────────────────────────────────────────
+// FloorPlans.astro v2
+// • Lifestyle images now shown (with "Lifestyle view" overlay badge)
+// • Horizontal-scroll tab strip on mobile
+// • Italiana heading + Cormorant italic subheading
+// • reveal-scale entrance on images
+// ─────────────────────────────────────────────────────────────────────────────
+import { floorPlans, project } from '../data/project.js';
+---
+
+<section
+  id="floor-plans"
+  class="section-py bg-cream-section"
+  aria-labelledby="floor-plans-heading"
+>
+  <div class="container-xl">
+
+    <!-- ── Section Header ──────────────────────────────────────────────── -->
+    <div class="text-center max-w-2xl mx-auto mb-12 reveal">
+      <span class="section-tag">Floor Plans</span>
+      <div class="gold-divider gold-divider-center"></div>
+      <h2 id="floor-plans-heading" class="section-heading mb-2">
+        Residences Designed
+      </h2>
+      <p class="font-heading italic text-gold font-light"
+         style="font-size:clamp(1.6rem,4vw,2.8rem); line-height:1.1;">
+        for Life's Full Canvas
+      </p>
+      <p class="section-subheading mx-auto mt-4" style="text-align:center;">
+        Choose from four distinct configurations, each maximising natural light,
+        ventilation, and incomparable sea views.
+      </p>
+    </div>
+
+    <!-- ── Alpine Tabs ─────────────────────────────────────────────────── -->
+    <div x-data="{ activeTab: 0 }" class="reveal">
+
+      <!-- Tab strip – horizontally scrollable on mobile -->
+      <div class="mb-10 -mx-4 px-4 sm:mx-0 sm:px-0">
+        <div class="flex gap-2 overflow-x-auto pb-1 sm:justify-center sm:overflow-x-visible"
+             role="tablist"
+             aria-label="Floor plan configurations"
+             style="scrollbar-width:none; -ms-overflow-style:none;">
+
+          {floorPlans.map((plan, index) => (
+            <button
+              role="tab"
+              :aria-selected={`activeTab === ${index}`}
+              @click={`activeTab = ${index}`}
+              :class={`activeTab === ${index}
+                ? 'bg-charcoal text-gold border-gold'
+                : 'bg-white text-stone-DEFAULT border-cream-300 hover:border-charcoal hover:text-charcoal'`}
+              class="flex-shrink-0 border rounded-sm font-body font-medium tracking-widest uppercase
+                     transition-all duration-300 focus-visible:ring-2 focus-visible:ring-gold"
+              style="padding:0.6rem 1.75rem; font-size:0.72rem; letter-spacing:0.15em;"
+              id={`tab-btn-${index}`}
+            >
+              {plan.config}
+              <span class="block" style="font-size:0.58rem; letter-spacing:0.1em; opacity:0.6; font-style:normal;">
+                {plan.area}
+              </span>
+            </button>
+          ))}
+        </div>
+      </div>
+
+      <!-- Tab Panels -->
+      {floorPlans.map((plan, index) => (
+        <div
+          id={`tab-panel-${index}`}
+          role="tabpanel"
+          :aria-labelledby={`tab-btn-${index}`}
+          x-show={`activeTab === ${index}`}
+          x-transition:enter="transition ease-expo-out duration-500"
+          x-transition:enter-start="opacity-0 translate-y-6"
+          x-transition:enter-end="opacity-100 translate-y-0"
+          key={plan.config}
+        >
+          <div class="grid lg:grid-cols-2 gap-10 lg:gap-16 items-start">
+
+            <!-- ── Plan Image ──────────────────────────────────────────── -->
+            <div class="reveal-scale relative overflow-hidden rounded-sm shadow-card-hover group">
+
+              <!-- Lifestyle image (actual floor plan drawing can replace this) -->
+              <div style="aspect-ratio:4/3; position:relative; overflow:hidden;">
+                <img
+                  src={plan.planImage}
+                  alt={plan.planImageAlt}
+                  loading="lazy"
+                  decoding="async"
+                  width="900"
+                  height="700"
+                  class="absolute inset-0 w-full h-full object-cover
+                         transition-transform duration-700 group-hover:scale-105"
+                />
+                <!-- Dark gradient on image -->
+                <div class="absolute inset-0 image-overlay-bottom opacity-80"></div>
+              </div>
+
+              <!-- Config overlay chip -->
+              <div class="absolute top-4 left-4 bg-gold text-white rounded-sm font-body font-semibold uppercase shadow-luxury"
+                   style="padding:0.35rem 0.9rem; font-size:0.65rem; letter-spacing:0.18em;">
+                {plan.config} · {plan.area}
+              </div>
+
+              <!-- "Lifestyle view" notice -->
+              <!-- TODO: Remove this badge when actual floor plan drawings are added -->
+              <div class="absolute top-4 right-4 bg-charcoal/70 text-white/60 rounded-sm backdrop-blur-sm"
+                   style="padding:0.25rem 0.6rem; font-size:0.58rem; letter-spacing:0.12em; font-family:'DM Sans',sans-serif; text-transform:uppercase;">
+                Lifestyle View*
+              </div>
+
+              <!-- Price badge at bottom of image -->
+              <div class="absolute bottom-0 left-0 right-0 px-5 py-4">
+                <div class="flex items-end justify-between">
+                  <div>
+                    <div class="font-body text-white/50 uppercase" style="font-size:0.6rem; letter-spacing:0.2em;">Price From</div>
+                    <div class="font-display text-gold font-light" style="font-size:1.8rem; line-height:1.1;">
+                      {plan.priceRange}
+                    </div>
+                  </div>
+                  <button
+                    onclick="document.getElementById('enquire-popup').classList.remove('hidden'); document.body.classList.add('modal-open');"
+                    class="btn-gold text-white"
+                    style="font-size:0.65rem; padding:0.5rem 1.25rem;"
+                    aria-haspopup="dialog"
+                  >
+                    Get Quote
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- ── Plan Details ────────────────────────────────────────── -->
+            <div class="flex flex-col gap-5">
+
+              <!-- Config heading -->
+              <div>
+                <div class="font-body text-gold uppercase mb-1" style="font-size:0.65rem; letter-spacing:0.25em;">
+                  {plan.config} Residence
+                </div>
+                <h3 class="font-display text-charcoal mb-1" style="font-size:clamp(1.6rem,4vw,2.4rem); letter-spacing:-0.01em;">
+                  {plan.area}
+                </h3>
+                <p class="font-body leading-relaxed" style="color:#5A5A5A; font-size:0.92rem;">
+                  {plan.description}
+                </p>
+              </div>
+
+              <!-- Room breakdown -->
+              <div class="grid grid-cols-3 gap-3" role="list" aria-label="Room specification">
+                {[
+                  { label: 'Bedrooms',  value: plan.bedrooms  },
+                  { label: 'Bathrooms', value: plan.bathrooms },
+                  { label: 'Balconies', value: plan.balconies },
+                ].map((room) => (
+                  <div class="bg-cream border border-cream-300 rounded-sm p-4 text-center
+                               hover:border-gold transition-colors" role="listitem">
+                    <div class="font-display text-charcoal" style="font-size:1.8rem; font-weight:300; line-height:1;">
+                      {room.value}
+                    </div>
+                    <div class="font-body text-stone-DEFAULT uppercase mt-1"
+                         style="font-size:0.6rem; letter-spacing:0.18em;">
+                      {room.label}
+                    </div>
+                  </div>
+                ))}
+              </div>
+
+              <!-- Spec list -->
+              <ul class="space-y-2.5" aria-label="Configuration specifications">
+                {[
+                  `Open-plan ${plan.bedrooms === 1 ? 'studio-style' : ''} living & dining`,
+                  `${plan.bedrooms === 4 ? 'Grand' : 'Modular'} kitchen with Häfele fittings`,
+                  `${plan.bedrooms} en-suite ${plan.bedrooms === 1 ? 'bathroom' : 'bathrooms'} with Kohler fixtures`,
+                  `${plan.balconies} private ${plan.balconies === 1 ? 'balcony' : 'balconies'} with panoramic views`,
+                  'Italian marble flooring throughout',
+                  plan.bedrooms >= 3 ? 'Walk-in wardrobe in master bedroom' : 'Built-in wardrobes',
+                  'Smart home automation pre-wired',
+                ].map((spec) => (
+                  <li class="flex items-start gap-2.5">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 text-gold shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" />
+                    </svg>
+                    <span class="font-body" style="color:#5A5A5A; font-size:0.88rem;">{spec}</span>
+                  </li>
+                ))}
+              </ul>
+
+              <!-- Disclaimer -->
+              <p class="font-body" style="color:#ABABAB; font-size:0.68rem; line-height:1.5;">
+                * Indicative prices. Exclusive of GST, stamp duty, registration & other charges.
+                Subject to developer terms. RERA: {project.rera.number}.
+                *Lifestyle images shown; actual floor plan drawings available on request.
+              </p>
+
+              <!-- CTA row -->
+              <div class="flex flex-wrap gap-3 pt-1">
+                <button
+                  onclick="document.getElementById('enquire-popup').classList.remove('hidden'); document.body.classList.add('modal-open');"
+                  class="btn-gold flex-1 justify-center"
+                  aria-haspopup="dialog"
+                >
+                  Enquire for {plan.config}
+                </button>
+                <button
+                  onclick="document.getElementById('enquire-popup').classList.remove('hidden'); document.body.classList.add('modal-open');"
+                  class="btn-gold-outline"
+                  title="Request floor plan PDF"
+                  aria-label="Download floor plan"
+                >
+                  <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 0 0 5.25 21h13.5A2.25 2.25 0 0 0 21 18.75V16.5M16.5 12 12 16.5m0 0L7.5 12m4.5 4.5V3" />
+                  </svg>
+                </button>
+              </div>
+
+            </div>
+          </div>
+        </div>
+      ))}
+    </div>
+
+  </div>
+</section>
+
+<!-- Hide scrollbar on the tab strip -->
+<style>
+  [role="tablist"]::-webkit-scrollbar { display: none; }
+</style>

@@ -1,0 +1,180 @@
+---
+// ─────────────────────────────────────────────────────────────────────────────
+// HeroSlider.astro v2 – Full-Screen Hero with Entrance Animations
+// • Swiper fade slider with Ken Burns on images
+// • hero-text-enter CSS classes for staggered text entrance
+// • Bottom stats bar (desktop) + mobile KPI strip
+// • Parallax handled by Layout.astro scroll listener
+// ─────────────────────────────────────────────────────────────────────────────
+import { heroSlides, project } from '../data/project.js';
+---
+
+<section
+  id="hero"
+  class="relative w-full overflow-hidden"
+  style="height: 100svh; min-height: 580px;"
+  aria-label="Worldhome SOBO – Hero showcase"
+>
+
+  <!-- ── Swiper ──────────────────────────────────────────────────────────── -->
+  <div id="hero-swiper" class="swiper h-full">
+    <div class="swiper-wrapper">
+
+      {heroSlides.map((slide, index) => (
+        <div class="swiper-slide relative overflow-hidden" key={slide.id}>
+
+          <!-- Background image (Ken Burns zoom applied via CSS on first slide) -->
+          <img
+            src={slide.image}
+            alt={slide.imageAlt}
+            loading={index === 0 ? 'eager' : 'lazy'}
+            fetchpriority={index === 0 ? 'high' : 'low'}
+            decoding={index === 0 ? 'sync' : 'async'}
+            width="1920"
+            height="1080"
+            class={`absolute inset-0 w-full h-full object-cover object-center
+                    ${index === 0 ? 'ken-burns-image' : ''}`}
+            style="will-change: transform;"
+          />
+
+          <!-- Gradient overlay -->
+          <div class="absolute inset-0 hero-overlay" aria-hidden="true"></div>
+
+          <!-- ── Slide Text Content ──────────────────────────────────── -->
+          <div class="relative z-10 h-full flex items-center pb-8 md:pb-24 lg:pb-36">
+            <div class="container-xl">
+              <div class="max-w-3xl">
+
+                <!-- Location tag with animated dash -->
+                <div class="hero-text-enter hero-delay-1 flex items-center gap-3 mb-5">
+                  <div class="w-8 h-px bg-gold" aria-hidden="true"></div>
+                  <span class="font-body text-gold uppercase"
+                        style="font-size: 0.65rem; letter-spacing: 0.3em; font-weight: 500;">
+                    Worli · South Mumbai
+                  </span>
+                  <div class="w-8 h-px bg-gold/40" aria-hidden="true"></div>
+                </div>
+
+                <!-- Main heading – Italiana font for max impact -->
+                <h1 class="hero-text-enter hero-delay-2 font-display text-white leading-none mb-4"
+                    style="font-size: clamp(2.8rem, 8vw, 6rem);">
+                  {slide.heading}
+                </h1>
+
+                <!-- Subheading – Cormorant Garamond italic for cursive feel -->
+                <p class="hero-text-enter hero-delay-3 font-heading italic text-white/75 mb-8 font-light"
+                   style="font-size: clamp(1rem, 2.5vw, 1.4rem); letter-spacing: 0.04em;">
+                  {slide.subheading}
+                </p>
+
+                <!-- CTAs -->
+                <div class="hero-text-enter hero-delay-4 flex flex-wrap gap-3 sm:gap-4">
+                  <button
+                    onclick="document.getElementById('enquire-popup').classList.remove('hidden'); document.body.classList.add('modal-open');"
+                    class="btn-gold"
+                    aria-haspopup="dialog"
+                    aria-controls="enquire-popup"
+                  >
+                    {slide.cta}
+                  </button>
+                  <a href="#about" class="btn-white-outline">
+                    Explore Project
+                    <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="m19.5 8.25-7.5 7.5-7.5-7.5" />
+                    </svg>
+                  </a>
+                </div>
+
+              </div>
+            </div>
+          </div>
+
+          <!-- Slide counter (desktop, bottom-right) -->
+          <div class="absolute bottom-40 right-8 z-10 hidden md:flex flex-col items-end gap-1"
+               aria-hidden="true">
+            <span class="font-display text-gold leading-none" style="font-size:2.5rem; font-weight:300;">
+              0{index + 1}
+            </span>
+            <span class="font-body text-white/30" style="font-size:0.65rem; letter-spacing:0.2em;">
+              / 0{heroSlides.length}
+            </span>
+          </div>
+
+        </div>
+      ))}
+    </div>
+
+    <!-- Pagination dots -->
+    <div class="swiper-pagination"
+         style="bottom:1.5rem; left:0; right:auto; padding-left: max(1rem, calc((100vw - 1280px) / 2 + 1rem));"
+         aria-hidden="true"></div>
+
+    <!-- Navigation arrows (hide on very small screens) -->
+    <div class="swiper-button-prev hidden sm:flex" aria-label="Previous slide"></div>
+    <div class="swiper-button-next hidden sm:flex" aria-label="Next slide"></div>
+  </div>
+
+  <!-- ── Desktop Stats Bar (glassmorphism) ─────────────────────────────── -->
+  <div class="absolute bottom-0 left-0 right-0 z-20 hidden lg:block"
+       aria-label="Project key statistics">
+    <div class="container-xl">
+      <div class="flex divide-x"
+           style="divide-color: rgba(255,255,255,0.08);
+                  background: rgba(10,10,10,0.72);
+                  backdrop-filter: blur(16px);
+                  -webkit-backdrop-filter: blur(16px);
+                  border-top: 1px solid rgba(196,154,42,0.2);
+                  border-radius: 6px 6px 0 0;">
+
+        {[
+          { value: project.priceStarting, label: 'Starting Price',  suffix: '' },
+          { value: '1–4 BHK',            label: 'Configurations',  suffix: '' },
+          { value: project.totalFloors,   label: 'Iconic Storeys',  suffix: '' },
+          { value: project.possession,    label: 'Possession',      suffix: '' },
+          { value: project.rera.number,   label: 'MahaRERA',        suffix: '' },
+        ].map((stat) => (
+          <div class="flex-1 px-5 py-4 text-center group hover:bg-white/5 transition-colors">
+            <div class="font-display text-gold font-light leading-tight" style="font-size:1.35rem;">
+              {stat.value}
+            </div>
+            <div class="font-body text-white/40 uppercase mt-0.5" style="font-size:0.6rem; letter-spacing:0.2em;">
+              {stat.label}
+            </div>
+          </div>
+        ))}
+
+      </div>
+    </div>
+  </div>
+
+  <!-- ── Mobile KPI Strip (below the fold inside the hero) ─────────────── -->
+  <div class="absolute bottom-16 left-0 right-0 z-20 lg:hidden px-4"
+       aria-label="Project key statistics (mobile)">
+    <div class="grid grid-cols-3 gap-2">
+      {[
+        { value: project.priceStarting, label: 'From' },
+        { value: '1–4 BHK',            label: 'Config' },
+        { value: project.possession,    label: 'Possession' },
+      ].map((stat) => (
+        <div class="text-center rounded-sm py-2.5"
+             style="background: rgba(10,10,10,0.65); backdrop-filter: blur(10px); border: 1px solid rgba(196,154,42,0.2);">
+          <div class="font-display text-gold leading-tight" style="font-size:1.05rem; font-weight:300;">
+            {stat.value}
+          </div>
+          <div class="font-body text-white/40 uppercase mt-0.5" style="font-size:0.55rem; letter-spacing:0.18em;">
+            {stat.label}
+          </div>
+        </div>
+      ))}
+    </div>
+  </div>
+
+  <!-- ── Scroll indicator ───────────────────────────────────────────────── -->
+  <div class="absolute right-6 top-1/2 -translate-y-1/2 z-20 hidden xl:flex flex-col items-center gap-2"
+       aria-hidden="true">
+    <span class="font-body text-white/30 uppercase" style="writing-mode:vertical-rl; font-size:0.6rem; letter-spacing:0.25em;">Scroll</span>
+    <div class="w-px bg-gradient-to-b from-transparent to-gold/60" style="height:4rem;"></div>
+    <div class="w-1 h-1 rounded-full bg-gold animate-bounce-down"></div>
+  </div>
+
+</section>

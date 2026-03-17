@@ -1,0 +1,153 @@
+---
+// ─────────────────────────────────────────────────────────────────────────────
+// RERA.astro – Maharashtra RERA & Legal Compliance Section
+// Required by MahaRERA for all real estate project microsites in Maharashtra.
+// ─────────────────────────────────────────────────────────────────────────────
+import { project } from '../data/project.js';
+---
+
+<section
+  id="rera"
+  class="py-20 bg-cream border-t border-cream-300"
+  aria-labelledby="rera-heading"
+>
+  <div class="container-xl">
+
+    <!-- ── Section Header ──────────────────────────────────────────────── -->
+    <div class="text-center max-w-2xl mx-auto mb-12 reveal">
+      <span class="section-tag">Compliance & Transparency</span>
+      <div class="gold-divider mx-auto"></div>
+      <h2 id="rera-heading" class="section-heading">
+        MahaRERA Registered &<br />
+        <em class="font-display font-light italic text-gold">Fully Compliant</em>
+      </h2>
+      <p class="section-subheading mx-auto text-center">
+        Worldhome SOBO is duly registered under the Maharashtra Real Estate
+        Regulatory Authority (MahaRERA) — ensuring complete transparency,
+        accountability, and legal protection for every home buyer.
+      </p>
+    </div>
+
+    <!-- ── Compliance Cards ────────────────────────────────────────────── -->
+    <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-12">
+
+      <!-- Card 1: RERA Registration -->
+      <div class="reveal bg-white border border-cream-300 rounded-sm p-6 text-center hover:border-gold hover:shadow-luxury transition-all duration-300">
+        <!-- Shield icon -->
+        <div class="w-12 h-12 rounded-full bg-gold/10 flex items-center justify-center mx-auto mb-4" aria-hidden="true">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 text-gold" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75 11.25 15 15 9.75m-3-7.036A11.959 11.959 0 0 1 3.598 6 11.99 11.99 0 0 0 3 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285Z" />
+          </svg>
+        </div>
+        <div class="font-body text-gold text-[10px] tracking-widest uppercase mb-2">MahaRERA No.</div>
+        <!-- TODO: Replace with actual RERA number once received -->
+        <div class="font-heading text-charcoal text-base font-semibold mb-1">{project.rera.number}</div>
+        <p class="font-body text-stone text-xs leading-relaxed">
+          Registered under Maharashtra Real Estate Regulatory Authority.
+        </p>
+        <a
+          href={project.rera.website}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-block mt-3 font-body text-gold text-xs underline underline-offset-2 hover:text-gold-600"
+          aria-label="Verify RERA registration on MahaRERA website (opens in new tab)"
+        >
+          Verify on MahaRERA ↗
+        </a>
+      </div>
+
+      <!-- Card 2: Legal Title -->
+      <div class="reveal reveal-delay-1 bg-white border border-cream-300 rounded-sm p-6 text-center hover:border-gold hover:shadow-luxury transition-all duration-300">
+        <div class="w-12 h-12 rounded-full bg-gold/10 flex items-center justify-center mx-auto mb-4" aria-hidden="true">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 text-gold" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 14.25v-2.625a3.375 3.375 0 0 0-3.375-3.375h-1.5A1.125 1.125 0 0 1 13.5 7.125v-1.5a3.375 3.375 0 0 0-3.375-3.375H8.25m0 12.75h7.5m-7.5 3H12M10.5 2.25H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 0 0-9-9Z" />
+          </svg>
+        </div>
+        <div class="font-body text-gold text-[10px] tracking-widest uppercase mb-2">Clear Title</div>
+        <div class="font-heading text-charcoal text-base font-semibold mb-1">Encumbrance Free</div>
+        <p class="font-body text-stone text-xs leading-relaxed">
+          Land title is clear, marketable, and free from all encumbrances.
+        </p>
+      </div>
+
+      <!-- Card 3: Approvals -->
+      <div class="reveal reveal-delay-2 bg-white border border-cream-300 rounded-sm p-6 text-center hover:border-gold hover:shadow-luxury transition-all duration-300">
+        <div class="w-12 h-12 rounded-full bg-gold/10 flex items-center justify-center mx-auto mb-4" aria-hidden="true">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 text-gold" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M11.35 3.836c-.065.21-.1.433-.1.664 0 .414.336.75.75.75h4.5a.75.75 0 0 0 .75-.75 2.25 2.25 0 0 0-.1-.664m-5.8 0A2.251 2.251 0 0 1 13.5 2.25H15c1.012 0 1.867.668 2.15 1.586m-5.8 0c-.376.023-.75.05-1.124.08C9.095 4.01 8.25 4.973 8.25 6.108V8.25m8.9-4.414c.376.023.75.05 1.124.08 1.131.094 1.976 1.057 1.976 2.192V16.5A2.25 2.25 0 0 1 18 18.75h-2.25m-7.5-10.5H4.875c-.621 0-1.125.504-1.125 1.125v11.25c0 .621.504 1.125 1.125 1.125h9.75c.621 0 1.125-.504 1.125-1.125V18.75m-7.5-10.5h6.375c.621 0 1.125.504 1.125 1.125v9.375m-8.25-3 1.5 1.5 3-3.75" />
+          </svg>
+        </div>
+        <div class="font-body text-gold text-[10px] tracking-widest uppercase mb-2">Govt. Approvals</div>
+        <div class="font-heading text-charcoal text-base font-semibold mb-1">All Clearances</div>
+        <p class="font-body text-stone text-xs leading-relaxed">
+          BMC IOD, CC, and all environmental clearances obtained as applicable.
+        </p>
+      </div>
+
+      <!-- Card 4: Escrow Account -->
+      <div class="reveal reveal-delay-3 bg-white border border-cream-300 rounded-sm p-6 text-center hover:border-gold hover:shadow-luxury transition-all duration-300">
+        <div class="w-12 h-12 rounded-full bg-gold/10 flex items-center justify-center mx-auto mb-4" aria-hidden="true">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 text-gold" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 18.75a60.07 60.07 0 0 1 15.797 2.101c.727.198 1.453-.342 1.453-1.096V18.75M3.75 4.5v.75A.75.75 0 0 1 3 6h-.75m0 0v-.375c0-.621.504-1.125 1.125-1.125H20.25M2.25 6v9m18-10.5v.75c0 .414.336.75.75.75h.75m-1.5-1.5h.375c.621 0 1.125.504 1.125 1.125v9.75c0 .621-.504 1.125-1.125 1.125h-.375m1.5-1.5H21a.75.75 0 0 0-.75.75v.75m0 0H3.75m0 0h-.375a1.125 1.125 0 0 1-1.125-1.125V15m1.5 1.5v-.75A.75.75 0 0 0 3 15h-.75M15 10.5a3 3 0 1 1-6 0 3 3 0 0 1 6 0Zm3 0h.008v.008H18V10.5Zm-12 0h.008v.008H6V10.5Z" />
+          </svg>
+        </div>
+        <div class="font-body text-gold text-[10px] tracking-widest uppercase mb-2">Your Money Safe</div>
+        <div class="font-heading text-charcoal text-base font-semibold mb-1">RERA Escrow A/C</div>
+        <p class="font-body text-stone text-xs leading-relaxed">
+          70% of all collections mandatorily held in a designated escrow account.
+        </p>
+      </div>
+
+    </div>
+
+    <!-- ── Legal Disclaimer ────────────────────────────────────────────── -->
+    <div class="reveal bg-white border border-cream-300 rounded-sm p-6 lg:p-8">
+      <div class="flex items-start gap-4">
+        <!-- Info icon -->
+        <div class="shrink-0 mt-0.5" aria-hidden="true">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 text-gold" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
+            <path stroke-linecap="round" stroke-linejoin="round" d="m11.25 11.25.041-.02a.75.75 0 0 1 1.063.852l-.708 2.836a.75.75 0 0 0 1.063.853l.041-.021M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Zm-9-3.75h.008v.008H12V8.25Z" />
+          </svg>
+        </div>
+        <div>
+          <h3 class="font-heading text-charcoal text-sm font-semibold mb-2">Statutory Disclaimer</h3>
+          <p class="font-body text-stone text-xs leading-relaxed">
+            This website is for information purposes only and does not constitute an offer or contract.
+            All information, images, floor plans, specifications, and other content are indicative and
+            subject to change without prior notice at the sole discretion of the developer.
+            The developer reserves the right to make changes to the design, floor plans, specifications,
+            amenities, or any other aspect of the project. Prices are indicative, exclusive of taxes
+            (GST, stamp duty, registration, and other applicable charges), and are subject to revision.
+            Prospective buyers are advised to independently verify all information and refer to the
+            official Sale Agreement before making a purchase decision.
+            <strong class="text-charcoal">
+              MahaRERA Registration No.: {project.rera.number}.
+            </strong>
+            <!-- TODO: Add actual MahaRERA certificate download link -->
+            For details, visit
+            <a href={project.rera.website} target="_blank" rel="noopener noreferrer" class="text-gold hover:underline">
+              maharera.mahaonline.gov.in
+            </a>.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── Compliance Logos Strip ──────────────────────────────────────── -->
+    <div class="reveal mt-8 flex flex-wrap items-center justify-center gap-6 lg:gap-10 opacity-60">
+      <!-- Text-based compliance badges (replace with actual logos if available) -->
+      {[
+        'MahaRERA Registered',
+        'BMC Approved',
+        'CREDAI Member',
+        'ISO 9001:2015',
+        'Environmentally Cleared',
+      ].map((badge) => (
+        <div class="font-body text-stone text-xs tracking-wider uppercase border border-cream-300 rounded-sm px-4 py-2">
+          {badge}
+        </div>
+      ))}
+    </div>
+
+  </div>
+</section>

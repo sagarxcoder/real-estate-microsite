@@ -1,0 +1,157 @@
+---
+// ─────────────────────────────────────────────────────────────────────────────
+// AboutDeveloper.astro v2
+// • Counter animation on stats (data-count attributes)
+// • Float-element on floating badges
+// • reveal-left / reveal-right split entrance
+// • Cormorant Garamond italic quote block
+// ─────────────────────────────────────────────────────────────────────────────
+import { project } from '../data/project.js';
+const { developer } = project;
+---
+
+<section
+  id="developer"
+  class="section-py bg-cream-section overflow-hidden"
+  aria-labelledby="developer-heading"
+>
+  <div class="container-xl">
+    <div class="grid lg:grid-cols-2 gap-12 lg:gap-20 xl:gap-28 items-center">
+
+      <!-- ── Left: Image ────────────────────────────────────────────────── -->
+      <div class="reveal-left order-2 lg:order-1">
+        <div class="relative">
+
+          <!-- Developer image – reveal-scale: reliable opacity+scale, no clip-path -->
+          <div class="reveal-scale overflow-hidden rounded-sm shadow-card-hover">
+            <div class="relative" style="aspect-ratio:4/3;">
+              <img
+                src={developer.image}
+                alt={`${developer.name} – ${developer.tagline}`}
+                loading="lazy"
+                decoding="async"
+                width="900"
+                height="700"
+                class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 hover:scale-105"
+              />
+              <!-- subtle vignette -->
+              <div class="absolute inset-0" style="background:linear-gradient(to top, rgba(10,10,10,0.3) 0%, transparent 50%);"></div>
+            </div>
+          </div>
+
+          <!-- ── Floating Awards Card ────────────────────────────────── -->
+          <div
+            class="float-element absolute hidden md:block bg-charcoal rounded-sm p-5 shadow-luxury border border-gold/25"
+            style="bottom:-2rem; right:-1.5rem; max-width:240px;"
+            aria-label="Developer awards"
+          >
+            <div class="font-body text-gold uppercase mb-3" style="font-size:0.6rem; letter-spacing:0.25em;">
+              Industry Recognition
+            </div>
+            <ul class="space-y-2" role="list">
+              {developer.awards.map((award) => (
+                <li class="flex items-start gap-2">
+                  <svg xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5 text-gold shrink-0 mt-0.5"
+                       viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <path fill-rule="evenodd" d="M10.788 3.21c.448-1.077 1.976-1.077 2.424 0l2.082 5.006 5.404.434c1.164.093 1.636 1.545.749 2.305l-4.117 3.527 1.257 5.273c.271 1.136-.964 2.033-1.96 1.425L12 18.354 7.373 21.18c-.996.608-2.231-.29-1.96-1.425l1.257-5.273-4.117-3.527c-.887-.76-.415-2.212.749-2.305l5.404-.434 2.082-5.005Z" clip-rule="evenodd" />
+                  </svg>
+                  <span class="font-body text-white/65" style="font-size:0.72rem; line-height:1.35;">{award}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <!-- ── Floating Est. Badge ─────────────────────────────────── -->
+          <div
+            class="float-element-slow absolute hidden md:flex flex-col items-center justify-center
+                   w-20 h-20 rounded-full bg-gold text-white shadow-luxury"
+            style="top:-1.25rem; left:-1.25rem;"
+            aria-label={`Established ${developer.established}`}
+          >
+            <div class="font-body uppercase leading-none mb-0.5" style="font-size:0.55rem; letter-spacing:0.15em;">Est.</div>
+            <div class="font-display font-light leading-none" style="font-size:1.4rem;">{developer.established}</div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- ── Right: Content ────────────────────────────────────────────── -->
+      <div class="reveal-right reveal-delay-2 order-1 lg:order-2">
+
+        <span class="section-tag">About the Developer</span>
+        <div class="gold-divider"></div>
+
+        <!-- Logo text -->
+        <div class="mb-5">
+          <span class="font-display text-charcoal" style="font-size:clamp(1.8rem,4vw,2.8rem); letter-spacing:0.04em;">
+            World Home
+          </span>
+          <span class="font-body text-gold ml-3 align-middle" style="font-size:0.6rem; letter-spacing:0.3em; font-weight:600; text-transform:uppercase;">
+            Since {developer.established}
+          </span>
+        </div>
+
+        <h2 id="developer-heading" class="section-heading mb-4">
+          {developer.tagline}
+        </h2>
+
+        <p class="font-body leading-relaxed mb-8" style="color:#5A5A5A; font-size:0.95rem;">
+          {developer.description}
+        </p>
+
+        <!-- ── Animated Stats ──────────────────────────────────────────── -->
+        <div class="grid grid-cols-3 gap-3 mb-10" role="list" aria-label="Developer track record">
+          {[
+            { count: 38,    suffix: '+',     label: 'Projects\nDelivered', decimal: 0 },
+            { count: 15,    suffix: ' Mn+',  label: 'Sq.Ft.\nDelivered',  decimal: 0 },
+            { count: 10000, suffix: '+',     label: 'Happy\nFamilies',     decimal: 0 },
+          ].map((stat) => (
+            <div
+              class="text-center border border-cream-300 rounded-sm p-4 bg-white
+                     hover:border-gold hover:shadow-luxury transition-all duration-400 group"
+              role="listitem"
+            >
+              <div class="font-display group-hover:text-gold transition-colors"
+                   style="font-size:1.8rem; line-height:1.1; color:#1A1A1A;">
+                <span data-count={stat.count} data-suffix={stat.suffix} data-decimal={stat.decimal}>0</span>
+              </div>
+              <div class="font-body uppercase mt-1.5 whitespace-pre-line leading-tight"
+                   style="font-size:0.58rem; letter-spacing:0.18em; color:#9A9A9A;">
+                {stat.label}
+              </div>
+            </div>
+          ))}
+        </div>
+
+        <!-- ── Quote – Cormorant Garamond italic (the cursive element) ── -->
+        <blockquote class="border-l-2 border-gold pl-5 mb-8">
+          <p class="font-heading italic font-light text-charcoal leading-relaxed"
+             style="font-size:clamp(1rem,2vw,1.25rem);">
+            "Every World Home project is a promise kept — to quality, to timeline,
+            and to the families who place their trust in us."
+          </p>
+          <footer class="font-body text-stone-DEFAULT uppercase mt-3"
+                  style="font-size:0.65rem; letter-spacing:0.2em;">
+            <!-- TODO: Replace with actual spokesperson name -->
+            — Managing Director, World Home
+          </footer>
+        </blockquote>
+
+        <!-- CTAs -->
+        <div class="flex flex-wrap gap-3">
+          <button
+            onclick="document.getElementById('enquire-popup').classList.remove('hidden'); document.body.classList.add('modal-open');"
+            class="btn-gold"
+            aria-haspopup="dialog"
+          >
+            Talk to Our Team
+          </button>
+          <a href="#" class="btn-gold-outline" target="_blank" rel="noopener noreferrer">
+            View All Projects
+          </a>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</section>

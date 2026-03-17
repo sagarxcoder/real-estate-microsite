@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" fill="none">
+  <!-- Background circle -->
+  <circle cx="24" cy="24" r="24" fill="#0A0A0A"/>
+  <!-- W letter in gold -->
+  <text
+    x="24"
+    y="32"
+    font-family="Georgia, serif"
+    font-size="22"
+    font-weight="300"
+    fill="#C49A2A"
+    text-anchor="middle"
+    letter-spacing="1"
+  >W</text>
+  <!-- Gold ring accent -->
+  <circle cx="24" cy="24" r="22" stroke="#C49A2A" stroke-width="0.8" fill="none" opacity="0.4"/>
+</svg>

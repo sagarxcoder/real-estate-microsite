@@ -1,0 +1,299 @@
+---
+// ─────────────────────────────────────────────────────────────────────────────
+// Layout.astro – Base HTML Shell v2
+// Fonts: Italiana · Cormorant Garamond · DM Sans
+// Animations: scroll-reveal, counters, parallax, scroll-progress
+// ─────────────────────────────────────────────────────────────────────────────
+import '../styles/global.css';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import StickyForm from '../components/StickyForm.astro';
+import EnquirePopup from '../components/EnquirePopup.astro';
+import { project } from '../data/project.js';
+
+interface Props {
+  title?: string;
+  description?: string;
+  ogImage?: string;
+  canonicalURL?: string;
+}
+
+const {
+  title       = `${project.name} – Luxury Residences in Worli, Mumbai | Starting ${project.priceStarting}`,
+  description = `Experience ultra-luxury living at ${project.name}, Worli's most prestigious residential address. ${project.configurations.join(', ')} apartments starting at ${project.priceStarting}. RERA No. ${project.rera.number}. Enquire Now.`,
+  ogImage     = 'https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=1200&h=630&q=80&auto=format&fit=crop',
+  canonicalURL = 'https://worldhomesobo.com/',
+} = Astro.props;
+---
+
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+
+  <!-- ── Primary SEO ──────────────────────────────────────────────────── -->
+  <title>{title}</title>
+  <meta name="description" content={description} />
+  <meta name="keywords" content="Worldhome SOBO, luxury apartments Worli, luxury flats South Mumbai, 4BHK Worli, luxury residences Mumbai, World Home developer, sea view apartments Mumbai, RERA registered Mumbai, premium apartments worli" />
+  <meta name="author" content={project.developer.name} />
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large" />
+  <meta name="theme-color" content="#0A0A0A" />
+
+  <!-- ── Canonical ────────────────────────────────────────────────────── -->
+  <link rel="canonical" href={canonicalURL} />
+
+  <!-- ── Open Graph ───────────────────────────────────────────────────── -->
+  <meta property="og:type"         content="website" />
+  <meta property="og:url"          content={canonicalURL} />
+  <meta property="og:title"        content={title} />
+  <meta property="og:description"  content={description} />
+  <meta property="og:image"        content={ogImage} />
+  <meta property="og:image:width"  content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:locale"       content="en_IN" />
+  <meta property="og:site_name"    content={project.name} />
+
+  <!-- ── Twitter Card ─────────────────────────────────────────────────── -->
+  <meta name="twitter:card"        content="summary_large_image" />
+  <meta name="twitter:title"       content={title} />
+  <meta name="twitter:description" content={description} />
+  <meta name="twitter:image"       content={ogImage} />
+
+  <!-- ── Favicon ──────────────────────────────────────────────────────── -->
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+
+  <!-- ── Resource Hints ───────────────────────────────────────────────── -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="preconnect" href="https://images.unsplash.com" />
+  <link rel="dns-prefetch" href="https://cdn.jsdelivr.net" />
+
+  <!-- ── Preload critical LCP image (first hero slide) ────────────────── -->
+  <link
+    rel="preload"
+    as="image"
+    href="https://images.unsplash.com/photo-1512917774080-9991f1c4c750?w=1920&q=85&auto=format&fit=crop"
+    fetchpriority="high"
+  />
+
+  <!-- ── Schema.org JSON-LD – Real Estate Listing ─────────────────────── -->
+  <script type="application/ld+json" set:html={JSON.stringify({
+    "@context": "https://schema.org",
+    "@type": "RealEstateListing",
+    "name": project.name,
+    "description": project.description,
+    "url": canonicalURL,
+    "image": ogImage,
+    "offers": {
+      "@type": "Offer",
+      "price": "100000000",
+      "priceCurrency": "INR",
+      "availability": "https://schema.org/PreOrder"
+    },
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "Worli",
+      "addressLocality": "Mumbai",
+      "addressRegion": "Maharashtra",
+      "addressCountry": "IN"
+    },
+    "geo": { "@type": "GeoCoordinates", "latitude": "19.0176", "longitude": "72.8178" },
+    "numberOfRooms": "1-4",
+    "seller": { "@type": "Organization", "name": project.developer.name, "url": canonicalURL }
+  })} />
+
+  <!-- ── CDN CSS (non-render-blocking via preload trick) ───────────────── -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/glightbox/dist/css/glightbox.min.css" />
+</head>
+
+<body>
+
+  <!-- ── Scroll Progress Bar (gold line at top of viewport) ──────────── -->
+  <div id="scroll-progress" class="scroll-progress" style="width:0%" aria-hidden="true"></div>
+
+  <!-- ── Site Header ──────────────────────────────────────────────────── -->
+  <Header />
+
+  <!-- ── Main Content ─────────────────────────────────────────────────── -->
+  <main id="main-content">
+    <slot />
+  </main>
+
+  <!-- ── Sticky Bottom Lead Form ──────────────────────────────────────── -->
+  <StickyForm />
+
+  <!-- ── Floating Enquire Now + Modal ─────────────────────────────────── -->
+  <EnquirePopup />
+
+  <!-- ── Site Footer ──────────────────────────────────────────────────── -->
+  <Footer />
+
+  <!-- ─────────────────────────────────────────────────────────────────────
+       CDN JS – deferred for performance
+       ───────────────────────────────────────────────────────────────────── -->
+  <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/glightbox/dist/js/glightbox.min.js"></script>
+
+  <!-- ─────────────────────────────────────────────────────────────────────
+       Site-wide JavaScript
+       Runs after DOM is ready. Handles:
+         1. Scroll-reveal (all 5 reveal variants)
+         2. Counter animation for [data-count] elements
+         3. Scroll progress bar
+         4. Header transparent → solid
+         5. Hero parallax (subtle)
+         6. Swiper hero slider init
+         7. GLightbox gallery init
+         8. Escape key closes modal
+       ───────────────────────────────────────────────────────────────────── -->
+  <script is:inline>
+    document.addEventListener('DOMContentLoaded', function () {
+
+      // ── 1. SCROLL REVEAL ──────────────────────────────────────────────
+      // Targets: .reveal  .reveal-left  .reveal-right  .reveal-scale  .reveal-clip
+      const revealClasses = ['.reveal', '.reveal-left', '.reveal-right', '.reveal-scale', '.reveal-clip'];
+      const revealEls = document.querySelectorAll(revealClasses.join(','));
+
+      const revealObserver = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('visible');
+              revealObserver.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.1, rootMargin: '0px 0px -48px 0px' }
+      );
+
+      revealEls.forEach((el) => revealObserver.observe(el));
+
+      // ── 2. COUNTER ANIMATION ──────────────────────────────────────────
+      // Finds elements with [data-count="N"] and [data-suffix="text"].
+      // Rolls the number up from 0 → N when element enters viewport.
+      function animateCounter(el) {
+        const target  = parseFloat(el.dataset.count) || 0;
+        const suffix  = el.dataset.suffix  || '';
+        const prefix  = el.dataset.prefix  || '';
+        const decimal = el.dataset.decimal || 0;
+        const duration = 1600; // ms
+        const startTime = performance.now();
+
+        function easeOutQuart(t) { return 1 - Math.pow(1 - t, 4); }
+
+        function tick(now) {
+          const elapsed  = Math.min(now - startTime, duration);
+          const progress = easeOutQuart(elapsed / duration);
+          const value    = (progress * target).toFixed(decimal);
+          el.textContent = prefix + value + suffix;
+          if (elapsed < duration) requestAnimationFrame(tick);
+          else el.textContent = prefix + target.toFixed(decimal) + suffix;
+        }
+        requestAnimationFrame(tick);
+      }
+
+      const counterEls = document.querySelectorAll('[data-count]');
+      const counterObserver = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              animateCounter(entry.target);
+              counterObserver.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.5 }
+      );
+      counterEls.forEach((el) => counterObserver.observe(el));
+
+      // ── 3. SCROLL PROGRESS BAR ────────────────────────────────────────
+      const progressBar = document.getElementById('scroll-progress');
+      function updateProgress() {
+        if (!progressBar) return;
+        const scrollTop    = window.scrollY;
+        const docHeight    = document.documentElement.scrollHeight - window.innerHeight;
+        const pct          = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
+        progressBar.style.width = pct.toFixed(2) + '%';
+      }
+
+      // ── 4. HEADER SCROLL STATE ────────────────────────────────────────
+      const header = document.getElementById('site-header');
+      function handleScroll() {
+        updateProgress();
+        if (header) {
+          // Trigger solid header after just 10px of scroll — prevents white text
+          // from ever being invisible against light-background sections
+          header.classList.toggle('header-scrolled', window.scrollY > 10);
+        }
+      }
+      window.addEventListener('scroll', handleScroll, { passive: true });
+      handleScroll();
+
+      // ── 5. HERO PARALLAX ──────────────────────────────────────────────
+      // Moves the hero image slightly on scroll for a depth effect.
+      // Runs only on desktops (skip on mobile for performance).
+      const heroSection = document.getElementById('hero');
+      const heroImages  = heroSection ? heroSection.querySelectorAll('.swiper-slide img') : [];
+
+      if (heroSection && heroImages.length && window.innerWidth >= 768) {
+        const onParallax = () => {
+          const scrolled = window.scrollY;
+          const max      = heroSection.offsetHeight;
+          if (scrolled > max) return;
+          const offset = scrolled * 0.28; // parallax speed factor
+          heroImages.forEach((img) => {
+            img.style.transform = `translateY(${offset}px) scale(1.08)`;
+          });
+        };
+        window.addEventListener('scroll', onParallax, { passive: true });
+      }
+
+      // ── 6. SWIPER HERO SLIDER ─────────────────────────────────────────
+      function initSwiper() {
+        if (typeof Swiper !== 'undefined') {
+          new Swiper('#hero-swiper', {
+            loop:      true,
+            speed:     1000,
+            autoplay:  { delay: 5500, disableOnInteraction: false, pauseOnMouseEnter: true },
+            effect:    'fade',
+            fadeEffect: { crossFade: true },
+            pagination: { el: '.swiper-pagination', clickable: true },
+            navigation: { nextEl: '.swiper-button-next', prevEl: '.swiper-button-prev' },
+            a11y: { prevSlideMessage: 'Previous slide', nextSlideMessage: 'Next slide' },
+          });
+        } else {
+          setTimeout(initSwiper, 120);
+        }
+      }
+      initSwiper();
+
+      // ── 7. GLIGHTBOX GALLERY ──────────────────────────────────────────
+      function initLightbox() {
+        if (typeof GLightbox !== 'undefined') {
+          GLightbox({ selector: '.glightbox', touchNavigation: true, loop: true, skin: 'clean' });
+        } else {
+          setTimeout(initLightbox, 120);
+        }
+      }
+      initLightbox();
+
+      // ── 8. ESCAPE KEY → CLOSE MODAL ──────────────────────────────────
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          const popup = document.getElementById('enquire-popup');
+          if (popup && !popup.classList.contains('hidden')) {
+            popup.classList.add('hidden');
+            document.body.classList.remove('modal-open');
+            document.getElementById('floating-enquire-btn')?.focus();
+          }
+        }
+      });
+
+    }); // end DOMContentLoaded
+  </script>
+
+</body>
+</html>
